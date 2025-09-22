@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="Enter your task" id="task"><br><br>
+    <input type="text" placeholder="Enter the description" id="des"><br><br>
+    <button onclick="addTodo()">Add ToDo</button>
+    <div id="todoList"></div>
+    <script>
+        let temp = 1;
+        function deleteTodo(temp) {
+            const child = document.getElementById(temp);
+            child.children[2].innerHTML = "Done";
+        }
+        function addTodo() {
+            const parent = document.getElementById("todoList");
+            const child = document.createElement("div");
+            const task = document.getElementById("task").value;
+            const description = document.getElementById("des").value;
+            
+            const grandChild1 = document.createElement("div");
+            grandChild1.innerHTML = task;
+            const grandChild2 = document.createElement("div");
+            grandChild2.innerHTML = description;
+            const grandChild3 = document.createElement("button");
+            grandChild3.setAttribute("onclick", "deleteTodo(" + temp + ")");
+            grandChild3.innerHTML = "Delete";
+
+            child.appendChild(grandChild1);
+            child.appendChild(grandChild2);
+            child.appendChild(grandChild3);
+            child.setAttribute("id", temp++);
+            parent.appendChild(child);
+        }
+    </script>
+</body>
+</html>

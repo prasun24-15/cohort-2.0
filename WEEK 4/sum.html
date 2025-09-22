@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" placeholder="First number" id="a"><br><br>
+    <input type="text" placeholder="Second number" id="b"><br><br>
+    <button onclick="sum()">Sum</button>
+    <div id="sum"></div>
+    <script>
+        function sum(){
+            const val1=parseInt(document.getElementById("a").value);
+            const val2=parseInt(document.getElementById("b").value);
+            const result=val1+val2;
+            document.getElementById("sum").innerHTML="Sum is "+result;
+
+        // document.getElementById("sum").innerHTML="Sum is " + document.getElementById("a").value+document.getElementById("b").value;
+    }
+    </script>
+</body>
+</html>

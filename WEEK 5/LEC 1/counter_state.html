@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="btn_parent"></div>
+    <script>
+        let state={
+            count:0
+        }
+        function onbtnClick()
+        {
+            state.count++;
+            btnrender();
+        }
+        function btnrender()
+        {
+            document.getElementById('btn_parent').innerHTML=""
+            const btn1=createbtn(state.count);
+            document.getElementById("btn_parent").appendChild(btn1);
+        }
+        function createbtn(count)
+        {
+            const btn=document.createElement("button");
+            btn.innerHTML=`Count: ${count}`;
+            btn.setAttribute("onclick","onbtnClick()");
+            return btn;
+        }
+        btnrender();
+
+    </script>
+</body>
+</html>
